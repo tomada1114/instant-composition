@@ -36,9 +36,8 @@ context — the finders' reads never reach here, only the findings do. Effort co
 much of that runs:
 
 **`medium` is this repository's standing effort, for every branch.** The owner chose it
-over `low`: the implementation is usually an `executor` run at low effort, and a
-one-pass review on top of a low-effort implementation leaves nobody reading the change
-with any depth.
+over `low`: the implementation is usually an `executor` run, and a one-pass review on
+top of it leaves nobody reading the change with any depth.
 
 | effort   | pipeline                                                                      | when                                                                                                                                                                       |
 | -------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -109,28 +108,29 @@ Two things scale that count beyond the issue list itself, both deliberately boun
 
 <!-- derived from orchestrating-models §2 -->
 
-Every sub-agent runs on Opus 5.5; the tier is the effort, and there are exactly two,
-defined in `.claude/agents/`:
+There are exactly two sub-agent tiers, defined in `.claude/agents/`:
 
-| Agent       | Effort | Takes                                                                  |
-| ----------- | ------ | ---------------------------------------------------------------------- |
-| `executor`  | low    | settled spec, clear pass/fail, mechanical work, judgment-free research |
-| `architect` | high   | design judgment, review and bug-finding, a foundation, unresolved spec |
+| Agent       | Effort | Takes                                                                                                                       |
+| ----------- | ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `executor`  | medium | settled spec, clear pass/fail, mechanical work, judgment-free research, wide detection across many files                    |
+| `architect` | medium | design judgment, review and bug-finding on a bounded scope (a diff, a few files), a foundation, a spec that still has holes |
 
 Spawn one by `subagent_type`, never by a bare `model`: a bare model inherits this
-session's effort (medium), which is neither tier. A runtime without these named agents
-runs the step at the nearest effort it can set, or inline in this session.
+session's effort, which is not a defined tier. A runtime without these named agents runs
+the step at the nearest effort it can set, or inline in this session.
 
 Implementation and priority research go to `executor` — fully specified work with a
-clear pass/fail — with one standing exception below. CI repair starts on `executor` and
-escalates to `architect` once the same failure survives two attempts in a row —
-persistent failure is a sign the spec (or the fix) needs more judgment, not more
-mechanical retries. The `/code-review` fallback runs on `architect`, since review and
-bug-finding is work with genuinely unresolved spec. Design decisions (step 8b) run on
-`architect` for the same reason and more so — deciding an approach nobody has decided is
-the least mechanical work this skill delegates, and a bad decision recorded on an issue
-outlives the run that made it. It is also the only sub-agent here that writes to GitHub
-(one comment, one label) and the only one that writes no code at all.
+clear pass/fail; ranking follows the written rubric over a backlog-wide digest, and a
+wide read runs on `executor` — with one standing exception below. Synthesis of several
+sub-agent reports stays in this session. CI repair starts on `executor` and escalates to
+`architect` once the same failure survives two attempts in a row — persistent failure is
+a sign the spec (or the fix) needs more judgment, not more mechanical retries. The
+`/code-review` fallback runs on `architect`, since review and bug-finding is work with
+genuinely unresolved spec. Design decisions (step 8b) run on `architect` for the same
+reason and more so — deciding an approach nobody has decided is the least mechanical
+work this skill delegates, and a bad decision recorded on an issue outlives the run that
+made it. It is also the only sub-agent here that writes to GitHub (one comment, one
+label) and the only one that writes no code at all.
 
 ### Where the cost of a spawn actually goes
 
