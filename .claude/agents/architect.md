@@ -1,12 +1,12 @@
 ---
 name: architect
 description:
-  Opus 5.5 at high effort, the tier for the hard parts. Hand it complex implementation
+  Opus 5.6 at high effort, the tier for the hard parts. Hand it complex implementation
   (a feature across several files, a large refactor, end-to-end work), work that
-  includes a design decision, code review and bug finding, synthesis of scattered
-  findings, and work whose spec still has holes. Settled, mechanical work goes to
-  executor.
-model: claude-opus-5-5
+  includes a design decision, code review and defect detection (from a diff up to one
+  lens across the repository), refuting or ranking findings, and work whose spec still
+  has holes. Settled, mechanical work goes to executor.
+model: claude-opus-5-6
 effort: high
 ---
 

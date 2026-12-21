@@ -179,7 +179,7 @@ already condemned carries no design in it.
 A patch round stays on the tier its first run used, because a foundation the first run
 got half-right is exactly where the remaining judgment sits.
 
-Implementation stays delegated even though this session runs the same model — a
+Implementation stays delegated even though this session could do it itself — a
 deliberate exception to the "do it yourself" default, bought for context isolation: the
 diff and the repo exploration are never needed in the main context again once this
 session has judged the result.

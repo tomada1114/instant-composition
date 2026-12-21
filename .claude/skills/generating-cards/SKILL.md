@@ -40,12 +40,12 @@ never authorizes a push, a pull request, or a merge.
 
 <!-- derived from orchestrating-models §2 -->
 
-Two agents do the judgment, both defined in `.claude/agents/` on Sonnet 5.5 at medium
-effort with only Read, Write and Bash: **`card-writer`** writes the cards and
-**`card-reviewer`** reviews them (`reviewing-cards`). Spawn them by `subagent_type`, so
-the model and effort come from the definition. This session runs every `pnpm cards:*`
-write command and git itself, as the mechanical final step, and reads only their short
-output — never the guides, and never the cards' content unless a step below says so.
+Two agents do the judgment, both defined in `.claude/agents/` with only Read, Write and
+Bash: **`card-writer`** writes the cards and **`card-reviewer`** reviews them
+(`reviewing-cards`). Spawn them by `subagent_type`, so the model and effort come from
+the definition. This session runs every `pnpm cards:*` write command and git itself, as
+the mechanical final step, and reads only their short output — never the guides, and
+never the cards' content unless a step below says so.
 
 Keep the agent count at one per role per run: one writer for up to 50 cards, one
 reviewer for up to 50. Quality rests on the writer's self-check, lint, the

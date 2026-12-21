@@ -5,7 +5,7 @@ description:
   fills a backfilled card field, to a JSON file from a brief under .claude/skills/.
   Spawned by the generating-cards, reviewing-cards and backfilling-card-fields skills;
   never runs a pnpm cards:* write command or git.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Write, Bash
 ---

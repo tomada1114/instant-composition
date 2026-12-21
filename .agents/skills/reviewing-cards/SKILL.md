@@ -36,12 +36,12 @@ applied without asking; git is the undo.
 
 ## Who does what
 
-One `card-reviewer` agent (Sonnet 5.5, medium effort; `generating-cards`, "Who does
-what") reviews up to 50 cards against every perspective, decides each card, writes any
-rebuild itself, and hands back JSON files. It follows
-[references/review-brief.md](references/review-brief.md). Nothing re-reviews its work:
-one reviewer and one pass, with lint as the mechanical final check. This session runs
-the commands and git, and reads the reviewer's files only as far as applying them needs.
+One `card-reviewer` agent (`generating-cards`, "Who does what") reviews up to 50 cards
+against every perspective, decides each card, writes any rebuild itself, and hands back
+JSON files. It follows [references/review-brief.md](references/review-brief.md). Nothing
+re-reviews its work: one reviewer and one pass, with lint as the mechanical final check.
+This session runs the commands and git, and reads the reviewer's files only as far as
+applying them needs.
 
 ## Procedure
 
