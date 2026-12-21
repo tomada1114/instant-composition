@@ -6,7 +6,7 @@ description:
   tmp/cards/, from the brief the prompt names under
   .claude/skills/reviewing-cards/references/. Spawned by the reviewing-cards skill;
   never runs a pnpm cards:* write command or git.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 tools: Read, Write, Bash
 ---
