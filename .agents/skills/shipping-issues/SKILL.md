@@ -22,9 +22,8 @@ comments, cleanup. Green CI is the go-ahead: when [step 6](#6-ci-to-green) repor
 at step 6.
 
 This session holds the selection, the judgment and every GitHub write; sub-agents do the
-reading-heavy work. Every spawn is `executor` (Opus 5.5, low effort) or `architect`
-(Opus 5.5, high effort), by `subagent_type` — never a bare `model`, which inherits this
-session's effort instead:
+reading-heavy work. Every spawn is `executor` or `architect`, by `subagent_type` — never
+a bare `model`, which inherits this session's effort instead:
 [cost-discipline.md#model-and-effort-assignment](references/cost-discipline.md#model-and-effort-assignment).
 
 ## Modes
